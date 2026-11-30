@@ -1,5 +1,20 @@
 # Notas de versão
 
+## v1.1.1 — 30/11/2026
+
+Correção: o MechHub não abria em outros computadores ("127.0.0.1 se recusou a se conectar").
+
+### Correções
+- As bibliotecas agora aceitam faixas de versão, e o projeto funciona do Python 3.10 ao 3.14. Antes, as versões fixas exigiam Python 3.12 ou mais novo, e a instalação falhava em computadores com Python mais antigo.
+- O `iniciar.bat` confere se as bibliotecas estão instaladas toda vez que roda. Se a primeira instalação foi interrompida ou falhou, ele termina a instalação em vez de tentar ligar o servidor sem elas.
+- O `iniciar.bat` recria o ambiente `.venv` se ele estiver danificado ou tiver sido criado com Python antigo, e avisa (abrindo o site do Python) quando não há Python 3.10+ instalado.
+- O navegador só abre quando o servidor já está pronto, e a janela fica aberta mostrando o erro se o servidor parar.
+- O atalho MechHub (`abrir_mechhub.pyw`) percebe na hora quando o servidor não consegue ligar e abre o `iniciar.bat` para consertar, em vez de abrir uma página que não carrega.
+
+### Testes
+- 72 testes passando com Python 3.10 e 3.14, com as versões mínimas e as mais novas das bibliotecas.
+- Instalação testada numa cópia limpa do projeto com um `.venv` sem bibliotecas.
+
 ## v1.1.0 — 17/11/2026
 
 Novo visual e acesso rápido.

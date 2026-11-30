@@ -11,7 +11,18 @@
 
 ## Como executar
 
-Pré-requisito: Python 3.11 ou mais novo.
+Pré-requisito: Python 3.10 ou mais novo ([python.org](https://www.python.org/downloads/); na instalação, marque **"Add python.exe to PATH"**).
+
+### Jeito fácil (Windows, qualquer computador)
+
+1. Baixe o projeto (botão **Code → Download ZIP**) e extraia a pasta.
+2. Dê dois cliques em **`iniciar.bat`**.
+3. Na primeira vez ele cria o ambiente e instala as bibliotecas. Isso precisa de internet e leva alguns minutos. **Não feche a janela.**
+4. O navegador abre sozinho quando o servidor estiver pronto. A partir daí, use o ícone **MechHub** da Área de Trabalho.
+
+Se algo der errado, a janela do `iniciar.bat` fica aberta mostrando o motivo. Para recomeçar do zero, apague a pasta `.venv` e rode o `iniciar.bat` de novo.
+
+### Pelo terminal
 
 ```bash
 python -m venv .venv
@@ -34,11 +45,11 @@ Na primeira execução o banco `instance/mechhub.db` é criado com uma organiza�
 .venv\Scripts\python.exe criar_atalho.py
 ```
 
-Cria o ícone **MechHub** na Área de Trabalho e no Menu Iniciar (dá para procurar "MechHub" no Iniciar). O atalho liga o servidor em segundo plano, sem janela preta, e abre o navegador. Se o servidor já estiver ligado, só abre o navegador.
+Cria o ícone **MechHub** na Área de Trabalho e no Menu Iniciar (dá para procurar "MechHub" no Iniciar). O `iniciar.bat` já faz isso na primeira vez. O atalho liga o servidor em segundo plano, sem janela preta, e abre o navegador. Se o servidor já estiver ligado, só abre o navegador. Se não conseguir ligar, abre o `iniciar.bat` para consertar o ambiente e mostrar o erro.
 
 - `abrir_mechhub.pyw`: o que o atalho executa.
 - `parar_mechhub.pyw`: desliga o servidor (dois cliques).
-- `iniciar.bat`: alternativa com janela; na primeira vez cria o ambiente e o atalho.
+- `iniciar.bat`: alternativa com janela; cria ou conserta o ambiente, instala o que faltar e cria o atalho.
 
 ### Testes
 
