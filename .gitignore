@@ -6,3 +6,4 @@ instance/
 *.db
 .playwright-cli/
 .claude/
+_site/

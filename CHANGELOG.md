@@ -1,5 +1,18 @@
 # Notas de versão
 
+## v1.2.0 — 30/11/2026
+
+MechHub online, sem instalar nada: **https://lucaslcp.github.io/MechHub-GearTech/**
+
+### Novidades
+- Versão web no GitHub Pages. O site carrega o Pyodide (Python no navegador) e roda o mesmo código do MechHub dentro da página, inclusive no celular.
+- Todas as telas funcionam: painel, conjuntos, simulação, comparação, calculadoras, MechCalc, relatório PDF e planilha CSV.
+- Os dados cadastrados ficam salvos no navegador de cada pessoa, e o login continua ao recarregar a página.
+- Tela de carregamento com as etapas, para mostrar que o sistema está sendo preparado.
+
+### Arquivos novos
+- `web/`: página, ponte entre o navegador e o Flask, e os scripts `build_site.py` e `publicar_site.py`.
+
 ## v1.1.1 — 30/11/2026
 
 Correção: o MechHub não abria em outros computadores ("127.0.0.1 se recusou a se conectar").

@@ -9,7 +9,19 @@
 
 ![Detalhe de um conjunto de transmissão](docs/img/detalhe.png)
 
-## Como executar
+## Usar online (sem instalar nada)
+
+**https://lucaslcp.github.io/MechHub-GearTech/**
+
+Abre no navegador, até no celular. Na primeira vez leva de 20 a 40 segundos para carregar. Entre com `demo@mechhub.local` e a senha `mechhub123`.
+
+Como funciona: o GitHub Pages só hospeda arquivos e não roda Python. Por isso o site carrega o [Pyodide](https://pyodide.org) (Python compilado para o navegador) e roda **o mesmo código do MechHub** dentro da página. Os conjuntos que você cadastrar ficam salvos só no seu navegador. Os arquivos da versão web estão em [`web/`](web/):
+
+- `index.html` e `shell.js`: tela de carregamento; entregam cada clique e formulário ao Flask.
+- `mechhub_web.py`: ponte entre o navegador e o `create_app()`.
+- `build_site.py`: monta o site em `_site/`. `publicar_site.py`: publica na branch `gh-pages`.
+
+## Como executar no computador
 
 Pré-requisito: Python 3.10 ou mais novo ([python.org](https://www.python.org/downloads/); na instalação, marque **"Add python.exe to PATH"**).
 
