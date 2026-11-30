@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MechHub · GearTech</title>
+  <meta name="description" content="MechHub · Módulo 3 GearTech: análise de transmissões mecânicas. Roda direto no navegador, sem instalar nada.">
+  <link rel="icon" href="static/mechhub.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #16191f; --steel: #5f6773; --accent: #e8590c; --paper: #f5f5f2; --line: #2c313a; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--paper); font-family: "IBM Plex Sans", system-ui, sans-serif; }
+    #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: none; background: var(--paper); }
+    body.ready #app { display: block; }
+    body.ready #boot { display: none; }
+    #bar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 10;
+           transition: width .4s ease, opacity .3s; opacity: 0; }
+    body.busy #bar { width: 80%; opacity: 1; transition: width 2s cubic-bezier(.1,.7,.3,1); }
+
+    #boot { min-height: 100%; display: grid; place-items: center; padding: 24px 16px; background: var(--ink); color: #e9eaec; }
+    .card { width: 100%; max-width: 440px; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .logo { width: 44px; height: 44px; border-radius: 10px; background: var(--accent); display: grid; place-items: center; }
+    .logo svg { width: 28px; height: 28px; animation: spin 6s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .logo svg { animation: none; } }
+    .brand b { display: block; font-size: 20px; color: #fff; }
+    .brand span { font-size: 13px; color: #9aa1ab; }
+    h1 { font-size: 22px; line-height: 1.3; margin: 0 0 6px; color: #fff; font-weight: 600; }
+    .lead { font-size: 14px; line-height: 1.5; color: #b6bbc3; margin: 0 0 22px; }
+    ol { list-style: none; padding: 0; margin: 0 0 22px; }
+    li { display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 14px; color: #6f7681;
+         border-top: 1px solid var(--line); }
+    li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #4a515c; flex: none; }
+    li.doing { color: #fff; }
+    li.doing::before { border-color: var(--accent); border-top-color: transparent; animation: spin .8s linear infinite; }
+    li.done { color: #b6bbc3; }
+    li.done::before { background: var(--accent); border-color: var(--accent); }
+    .note { font-size: 12.5px; line-height: 1.5; color: #8a919b; margin: 0; }
+    .error { display: none; margin-top: 18px; padding: 12px 14px; border-left: 3px solid #ff6b6b; background: #2a1d1f;
+             color: #ffd8d8; font-size: 13px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+    .error button { margin-top: 10px; font: inherit; font-weight: 600; color: #fff; background: var(--accent);
+                    border: 0; border-radius: 6px; padding: 7px 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="bar"></div>
+  <main id="boot">
+    <div class="card">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="#fff"><polygon points="25.5,16.0 28.9,17.5 28.4,19.9 24.7,19.8 23.7,21.6 25.6,24.8 23.8,26.4 20.8,24.2 18.9,25.0 18.6,28.7 16.2,29.0 15.0,25.5 13.1,25.0 10.6,27.8 8.5,26.6 9.7,23.1 8.3,21.6 4.7,22.4 3.7,20.2 6.7,18.0 6.5,16.0 3.1,14.5 3.6,12.1 7.3,12.2 8.3,10.4 6.4,7.2 8.2,5.6 11.2,7.8 13.1,7.0 13.4,3.3 15.8,3.0 17.0,6.5 18.9,7.0 21.4,4.2 23.5,5.4 22.3,8.9 23.7,10.4 27.3,9.6 28.3,11.8 25.3,14.0"/><circle cx="16" cy="16" r="4.2" fill="#e8590c"/></svg>
+        </div>
+        <div><b>MechHub</b><span>Módulo 3 · GearTech</span></div>
+      </div>
+      <h1>Preparando o MechHub no seu navegador</h1>
+      <p class="lead">Nada é instalado no computador. O sistema roda aqui mesmo, na página.</p>
+      <ol id="steps">
+        <li data-step="python">Carregando o Python</li>
+        <li data-step="libs">Instalando as bibliotecas (Flask, Pandas, Plotly…)</li>
+        <li data-step="app">Abrindo o banco de dados e os exemplos</li>
+      </ol>
+      <p class="note">Na primeira vez leva de 20 a 40 segundos. Depois fica guardado e abre mais rápido.
+        Os dados que você cadastrar ficam salvos só neste navegador.</p>
+      <div class="error" id="error"></div>
+    </div>
+  </main>
+  <iframe id="app" title="MechHub"></iframe>
+  <script src="shell.js"></script>
+</body>
+</html>
